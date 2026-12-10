@@ -1,25 +1,109 @@
-{% extends "base.html" %}
-{% block content %}
-<h1>Add new task</h1>
-<form method="POST" action="{{url_for('taskadd')}}">
-    <label> Title:</label>
-    <input type="text" name="title" required> {#tells flask what key to use when retrieving the submitted value.#}
-    <br><br>
-    <label> Description:</label>
-    <input type="text" name="description" required>
-    <br><br>
-    <label> Status:</label>
-    <select name="status">
-        <option value="Completed">Completed</option>
-        <option value="Pending">Pending</option>
-    </select>
-    <label> Priority:</label>
-    <select name="priority">
-        <option value="High">High</option>
-        <option value="Medium">Medium</option>
-        <option value="Low">Low</option>
-    </select>
-    <br><br>
-    <button type="submit">save task</button>
-</form>
-{% endblock  %}
+{% extends "base.html" %} {% block content %}
+
+<div class="max-w-3xl mx-auto mt-8 px-4">
+  <!-- Form Card -->
+  <div
+    class="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden"
+  >
+    <!-- Card Header -->
+    <div class="bg-indigo-600 px-6 py-5">
+      <h2 class="text-2xl font-bold text-white flex items-center gap-3">
+        <span class="bg-white/20 p-2 rounded-lg">+</span>
+        Add New Task
+      </h2>
+      <p class="text-indigo-100 text-sm mt-2">
+        Create and organize your tasks easily.
+      </p>
+    </div>
+
+    <!-- Form Body -->
+    <div class="p-6 md:p-8">
+      <form method="POST" action="{{ url_for('taskadd') }}">
+        <!-- Task Title -->
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Task Title
+          </label>
+
+          <input
+            type="text"
+            name="title"
+            placeholder="Enter task title"
+            required
+            class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition duration-200"
+          />
+        </div>
+
+        <!-- Description -->
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-gray-700 mb-2">
+            Description
+          </label>
+
+          <textarea
+            name="description"
+            rows="4"
+            placeholder="Enter task description"
+            required
+            class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition duration-200 resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Priority and Status -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <!-- Priority -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              Priority
+            </label>
+
+            <select
+              name="priority"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-700 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition cursor-pointer"
+            >
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+
+          <!-- Status -->
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">
+              Status
+            </label>
+
+            <select
+              name="status"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-700 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 outline-none transition cursor-pointer"
+            >
+              <option value="Pending">Pending</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div
+          class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-100"
+        >
+          <button
+            type="submit"
+            class="flex-1 bg-indigo-600 text-white font-semibold py-3 px-6 rounded-xl shadow-md hover:bg-indigo-700 hover:shadow-lg active:scale-95 transition duration-200"
+          >
+            + Save Task
+          </button>
+
+          <a
+            href="/tasks"
+            class="flex-1 text-center bg-gray-100 text-gray-700 font-semibold py-3 px-6 rounded-xl hover:bg-gray-200 transition duration-200"
+          >
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

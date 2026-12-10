@@ -7,7 +7,7 @@
   background: #4470e0;
   border-bottom: 1px solid #e5e7eb;
   border-radius: 0;
-  width: 100%
+  width: 100%;
 }
 
 .nav-brand {
@@ -34,7 +34,7 @@
 }
 
 .nav-link:hover {
-  background: #000000;
+  background: #e36161;
   color: hsl(168, 19%, 90%);
 }
 
@@ -42,4 +42,8 @@
   background: #410a01;
   color: #fffffa;
   font-weight: 600;
+}
+
+label {
+  color: rgb(255, 255, 255);
 }

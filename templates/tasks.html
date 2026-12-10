@@ -1,37 +1,151 @@
-{% extends "base.html" %}
-{%block content%}
-<br>
-<h2>Welcome to all tasks page</h2>
-{% for task in tasks %}
+{% extends "base.html" %} {% block content %}
 
-<div class="task-card">
+<div class="w-full">
+  <!-- Page Header -->
+  <div
+    class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4"
+  >
+    <div>
+      <h2 class="text-3xl font-extrabold text-gray-800">All Tasks</h2>
+      <p class="text-gray-500 mt-1">
+        Manage and track all your tasks in one place.
+      </p>
+    </div>
 
-    <h3>{{ task.title }}</h3>
-
-    <p>{{ task.description }}</p>
-
-    {% if task.status=="Completed"%}
-    <p class="status">Status: {{ task.status }}</p>
-    {% else %}
-    <p class="status1">Status: {{ task.status }}</p>
-    {% endif %}
-
-
-
-    <p>Priority: {{ task.priority }}</p>
-
-    <a href="{{ url_for('show_task_byid', id=task.id) }}">
-        View Details
+    <a
+      href="{{ url_for('taskadd') }}"
+      class="bg-indigo-600 text-white px-5 py-3 rounded-xl font-semibold shadow-md hover:bg-indigo-700 hover:shadow-lg transition duration-200"
+    >
+      + Add New Task
     </a>
-    <br><br>
-    <a href="{{ url_for('editTask', id=task.id) }}">
-    <button type="button">Edit task</button>
-</a>
-<br><br>
-   <a href="{{ url_for('deleteTask', id=task.id) }}">
-    <button type="button" style="background-color:red">Delete task</button>
-</a>
+  </div>
+
+  <!-- Task Count -->
+  <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 mb-6">
+    <p class="text-indigo-700 font-semibold">Total Tasks: {{ tasks|length }}</p>
+  </div>
+
+  <!-- Tasks Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    {% for task in tasks %}
+
+    <div
+      class="bg-white border border-gray-100 rounded-2xl shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 overflow-hidden"
+    >
+      <!-- Card Header -->
+      <div class="p-5">
+        <div class="flex justify-between items-start gap-3 mb-3">
+          <h3 class="text-xl font-bold text-gray-800 break-words">
+            {{ task.title }}
+          </h3>
+
+          <!-- Priority Badge -->
+          {% if task.priority == "High" %}
+          <span
+            class="shrink-0 bg-red-100 text-red-700 text-xs font-bold px-3 py-1 rounded-full"
+          >
+            High
+          </span>
+
+          {% elif task.priority == "Medium" %}
+          <span
+            class="shrink-0 bg-yellow-100 text-yellow-700 text-xs font-bold px-3 py-1 rounded-full"
+          >
+            Medium
+          </span>
+
+          {% else %}
+          <span
+            class="shrink-0 bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full"
+          >
+            Low
+          </span>
+          {% endif %}
+        </div>
+
+        <!-- Description -->
+        <p class="text-gray-500 text-sm leading-relaxed mb-5 break-words">
+          {{ task.description }}
+        </p>
+
+        <!-- Status -->
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-sm font-semibold text-gray-600"> Task Status </span>
+
+          {% if task.status == "Completed" %}
+          <span
+            class="flex items-center gap-2 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold"
+          >
+            <span class="w-2 h-2 bg-green-500 rounded-full"></span>
+            Completed
+          </span>
+
+          {% else %}
+          <span
+            class="flex items-center gap-2 bg-orange-100 text-orange-700 px-3 py-1 rounded-full text-xs font-bold"
+          >
+            <span class="w-2 h-2 bg-orange-500 rounded-full"></span>
+            Pending
+          </span>
+          {% endif %}
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-gray-100 pt-4">
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <a
+              href="{{ url_for('show_task_byid', id=task.id) }}"
+              class="flex-1 text-center bg-indigo-50 text-indigo-600 px-3 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-100 transition"
+            >
+              View Details
+            </a>
+
+            <a
+              href="{{ url_for('editTask', id=task.id) }}"
+              class="flex-1 text-center bg-blue-50 text-blue-600 px-3 py-2 rounded-lg text-sm font-semibold hover:bg-blue-100 transition"
+            >
+              Edit
+            </a>
+
+            <a
+              href="{{ url_for('deleteTask', id=task.id) }}"
+              onclick="
+                return confirm('Are you sure you want to delete this task?');
+              "
+              class="flex-1 text-center bg-red-50 text-red-600 px-3 py-2 rounded-lg text-sm font-semibold hover:bg-red-100 transition"
+            >
+              Delete
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+
+    <!-- Empty State -->
+    <div
+      class="col-span-full bg-white rounded-2xl shadow-sm border border-gray-100 p-10 text-center"
+    >
+      <div class="text-5xl mb-4">📋</div>
+
+      <h3 class="text-xl font-bold text-gray-800 mb-2">No Tasks Yet!</h3>
+
+      <p class="text-gray-500 mb-5">
+        You haven't added any tasks. Start organizing your work today.
+      </p>
+
+      <a
+        href="{{ url_for('taskadd') }}"
+        class="inline-block bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition"
+      >
+        + Create Your First Task
+      </a>
+    </div>
+
+    {% endfor %}
+  </div>
 </div>
 
-{% endfor %}
 {% endblock %}

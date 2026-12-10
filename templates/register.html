@@ -1,0 +1,15 @@
+{% extends "base.html" %} {% block content %}
+<form action="/register" method="POST">
+  <div>
+    <p>Dont have account?</p>
+    <label style="color: blue">Name:</label>
+    <input type="text" name="name" placeholder="Enter your name" />
+    <br /><br />
+    <label style="color: blue">Email:</label>
+    <input type="email" name="email" placeholder="Enter your email" />
+    <br /><br />
+    <button type="submit">Register</button>
+    <p>Already have an account? <a href="/login">Login here</a></p>
+  </div>
+</form>
+{% endblock %}
