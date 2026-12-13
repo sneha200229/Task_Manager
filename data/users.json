@@ -8,5 +8,29 @@
         "id": "3ecb5ed1-b2c2-45c1-8b1e-3a463e1d43ba",
         "name": "Sneha",
         "email": "sneha@gmail.com"
+    },
+    {
+        "id": "505ab10e-21e7-49a7-ba24-66310a28fddf",
+        "name": "vidya",
+        "email": "vidya@gmail.com",
+        "password": "123abc"
+    },
+    {
+        "id": "92204d1a-efc0-4e26-92f8-6043227fa12b",
+        "name": "diya",
+        "email": "diya@gmail.com",
+        "password": "1234abcd"
+    },
+    {
+        "id": "ba33a12c-b9e1-4a67-8fd1-7073be118811",
+        "name": "cv",
+        "email": "a@gmail.com",
+        "password": "1234"
+    },
+    {
+        "id": "ee57d72c-4866-4669-b265-3c859ec1998a",
+        "name": "abhi",
+        "email": "abhi@gmail.com",
+        "password": "1234"
     }
 ]

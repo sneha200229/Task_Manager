@@ -78,6 +78,33 @@
             />
           </div>
         </div>
+        <!-- Password-->
+
+        <div class="mb-6">
+          <label
+            for="password"
+            class="block text-sm font-semibold text-gray-700 mb-2"
+          >
+            Password
+          </label>
+
+          <div class="relative">
+            <span
+              class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+            >
+              🗝
+            </span>
+
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 placeholder-gray-400 outline-none transition duration-200 focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
+            />
+          </div>
+        </div>
 
         <!-- Login Button -->
         <button
@@ -87,8 +114,8 @@
           Login →
         </button>
       </form>
-      <p>Dont have an account ? Register-</p>
-      <a href="{{url_for('register')}}">Register</a>
+      <p>Dont have an account ?</p>
+      <a href="{{url_for('auth.register')}}"><p>Register</p></a>
 
       <!-- Footer -->
       <div class="text-center mt-6 pt-5 border-t border-gray-100">

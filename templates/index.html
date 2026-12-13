@@ -16,7 +16,7 @@
     </div>
 
     <a
-      href="{{ url_for('taskadd') }}"
+      href="{{ url_for('tsk.taskadd') }}"
       class="bg-indigo-600 text-white px-5 py-3 rounded-xl font-semibold shadow-md hover:bg-indigo-700 hover:shadow-lg transition duration-200"
     >
       + Add New Task
@@ -120,7 +120,7 @@
       </div>
 
       <a
-        href="{{ url_for('show_tasks') }}"
+        href="{{ url_for('tsk.show_tasks') }}"
         class="text-indigo-600 font-semibold text-sm hover:text-indigo-800 transition"
       >
         View All Tasks →
@@ -200,7 +200,7 @@
         </p>
 
         <a
-          href="{{ url_for('taskadd') }}"
+          href="{{ url_for('tsk.taskadd') }}"
           class="inline-block bg-indigo-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 transition"
         >
           + Create Your First Task

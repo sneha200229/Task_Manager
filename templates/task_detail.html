@@ -1,17 +1,15 @@
-{% extends "base.html" %}
-
-{% block content %}
+{% extends "base.html" %} {% block content %}
 
 <div class="card">
+  <h1>Title:{{ task.title }}</h1>
 
-    <h1>{{ task.title }}</h1>
+  <p>Description:{{ task.description }}</p>
 
-    <p>{{ task.description }}</p>
+  <p>Status: {{ task.status }}</p>
 
-    <p>Status: {{ task.status }}</p>
+  <p>Priority: {{ task.priority }}</p>
 
-    <p>Priority: {{ task.priority }}</p>
-
+  <p>Attachment :{{task.attachment}}</p>
 </div>
 
 {% endblock %}

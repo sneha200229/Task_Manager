@@ -42,7 +42,7 @@
       </a>
 
       <a
-        href="{{url_for('login')}}"
+        href="{{url_for('auth.login')}}"
         class="px-4 py-2 rounded-lg text-gray-700 font-medium hover:bg-indigo-50 hover:text-indigo-600 transition duration-200"
       >
         Login
@@ -57,7 +57,7 @@
 
       <!-- Priority Filter -->
       <form
-        action="{{ url_for('show_tasks') }}"
+        action="{{ url_for('tsk.show_tasks') }}"
         method="GET"
         class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 hover:border-indigo-300 transition"
       >
@@ -72,11 +72,13 @@
           class="bg-transparent text-sm font-medium text-gray-800 outline-none cursor-pointer focus:text-indigo-600"
         >
           <option value="">All Priorities</option>
-          <option value="High" data-url="{{ url_for('show_tasks') }}">
+          <option value="High" data-url="{{ url_for('tsk.show_tasks') }}">
             High
           </option>
-          <option value="{{url_for('show_tasks')}}">Medium</option>
-          <option value="Low" data-url="{{ url_for('show_tasks') }}">
+          <option value="Medium" data-url="{{url_for('tsk.show_tasks')}}">
+            Medium
+          </option>
+          <option value="Low" data-url="{{ url_for('tsk.show_tasks') }}">
             Low
           </option>
         </select>
