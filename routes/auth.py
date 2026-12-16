@@ -44,9 +44,9 @@ def register():
             "password": password,
         }
         users.append(new_user)
-        save_users()
+        save_users(users)
         flash("Registration successful!! Now login again", category="message")
-        # return redirect(url_for("login"))
+        return redirect(url_for("auth.login"))
         # return f"Your name is {username} and email is {emailAddress}"
 
     return render_template("register.html")

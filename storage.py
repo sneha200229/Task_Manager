@@ -16,10 +16,10 @@ def load_users():
         return []
 
 
-users = load_users()
+# users = load_users()
 
 
-def save_users():
+def save_users(users):
     with open(data_file1, "w") as file:
         json.dump(users, file, indent=4)
 
